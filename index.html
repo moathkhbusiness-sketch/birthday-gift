@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fde8ee">
+<title>For You 💗</title>
+<style>
+/* ===== Self-contained: no external fonts, scripts or libraries ===== */
+:root{
+  --bg:#fde8ee;--bg2:#fff3f6;--card:#fff8fa;--pink:#f7b6c8;--deep:#e0698f;--ink:#7a3b52;--soft:#b98396;
+  --paper:#fffaf3;--line:#f3d6de;
+  --script:'Segoe Script','Bradley Hand','Snell Roundhand','Apple Chancery','Comic Sans MS',cursive;
+  --sans:ui-rounded,'SF Pro Rounded','Nunito','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#2a1720;--bg2:#35202a;--card:#3d2530;--pink:#a8546f;--deep:#f08bab;--ink:#fbd9e3;--soft:#d6a0b3;--paper:#4a2e39;--line:#5c3a48}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:600;overflow:hidden;
+  background-image:radial-gradient(circle at 15% 15%,var(--bg2) 0,transparent 40%),radial-gradient(circle at 85% 90%,var(--bg2) 0,transparent 45%)}
+.script{font-family:var(--script);font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.screen{position:fixed;inset:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;
+  padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
+  transition:opacity .7s ease,transform .7s ease,visibility .7s}
+.screen>.in{margin:auto;display:flex;flex-direction:column;align-items:center;width:100%}
+.screen.hide{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.06)}
+#gifts.hide{transform:scale(.94)}
+
+/* ---------- INTRO ---------- */
+#intro{background:var(--bg);z-index:5;text-align:center}
+#intro.hide{transform:scale(1.15)}
+.bigheart{width:min(56vw,230px);animation:beat 1.4s ease-in-out infinite;filter:drop-shadow(0 14px 22px rgba(224,105,143,.45));transition:transform .8s ease,opacity .8s}
+.bigheart.burst{animation:none;transform:scale(5);opacity:0}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.12)}40%{transform:scale(.97)}60%{transform:scale(1.08)}}
+#intro h1{font-size:clamp(2rem,8vw,2.8rem);margin:22px 0 6px;line-height:1.1}
+#intro p{margin:0;color:var(--soft)}
+.float{position:fixed;bottom:-30px;pointer-events:none;animation:rise linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+/* ---------- LOCK ---------- */
+.lock-card{background:var(--card);border-radius:36px;padding:32px 28px 26px;width:min(340px,100%);text-align:center;
+  box-shadow:0 18px 50px rgba(224,105,143,.22);border:2px solid var(--line)}
+.lock-card h1{font-size:2.1rem;margin:0 0 4px;line-height:1.1}
+.lock-card p{margin:0 0 20px;color:var(--soft);font-size:.95rem}
+.dots{display:flex;justify-content:center;gap:16px;margin-bottom:24px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--deep);transition:background .2s,transform .2s}
+.dot.on{background:var(--deep);transform:scale(1.15)}
+.dots.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;justify-items:center}
+.key{width:64px;height:64px;border-radius:50%;background:var(--bg);font-size:1.5rem;font-weight:700;box-shadow:0 4px 0 var(--pink);transition:transform .1s,box-shadow .1s,background .2s}
+.key:active{transform:translateY(4px);box-shadow:0 0 0 var(--pink);background:var(--pink)}
+.key.ghost{background:none;box-shadow:none;font-size:1.3rem;color:var(--soft)}
+.hint{margin-top:16px;font-size:.85rem;color:var(--soft);min-height:1.2em}
+
+/* ---------- GIFTS + PHOTO FRAMES ---------- */
+#gifts h2{font-size:clamp(2.1rem,8vw,3.2rem);margin:0;text-align:center}
+#gifts .sub{margin:4px 0 20px;color:var(--soft);text-align:center}
+.frames{display:flex;gap:clamp(14px,5vw,40px);justify-content:center;margin-bottom:26px}
+.frame{margin:0;background:#fff;padding:10px 10px 8px;border-radius:6px;width:clamp(130px,38vw,180px);transform:rotate(var(--r));
+  box-shadow:0 10px 24px rgba(122,59,82,.25);transition:transform .3s}
+.frame:hover{transform:rotate(0) scale(1.04)}
+.ph{aspect-ratio:1;border-radius:3px;overflow:hidden;background:linear-gradient(135deg,var(--pink),#fbd3df);display:flex;align-items:center;justify-content:center;font-size:2rem}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.empty img{display:none}
+.ph.empty::after{content:"📷"}
+.frame figcaption{font-family:var(--script);font-weight:700;color:#7a3b52;text-align:center;padding-top:6px;font-size:1.05rem}
+.row{display:flex;gap:clamp(8px,3vw,40px);flex-wrap:wrap;justify-content:center}
+.gift{display:flex;flex-direction:column;align-items:center;gap:8px;width:128px;position:relative}
+.gift svg{width:112px;height:112px;overflow:visible;filter:drop-shadow(0 10px 12px rgba(111,176,220,.35));transition:transform .3s}
+.gift:hover svg{transform:translateY(-6px) rotate(-3deg)}
+.gift .lid{transition:transform .35s}
+.gift:hover .lid{transform:translateY(-7px) rotate(-4deg)}
+.gift span{font-weight:700;font-size:.9rem;text-align:center;line-height:1.25}
+.gift .seen{position:absolute;top:0;right:8px;font-size:1.2rem;opacity:0;transition:opacity .3s}
+.gift.done .seen{opacity:1}
+.foot{margin-top:22px;color:var(--soft);font-size:.9rem}
+
+/* ---------- MUSIC BUTTON ---------- */
+#mus{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;
+  background:var(--card);border:2px solid var(--line);font-size:1.3rem;box-shadow:0 6px 16px rgba(224,105,143,.3);display:none}
+#mus.show{display:block}
+
+/* ---------- MODALS ---------- */
+.modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px;
+  background:rgba(122,59,82,.35);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.modal.open{opacity:1;visibility:visible}
+.sheet{background:var(--card);border-radius:30px;width:min(560px,100%);max-height:100%;overflow-y:auto;padding:26px 20px 24px;position:relative;
+  border:2px solid var(--line);transform:translateY(30px) scale(.94);transition:transform .45s cubic-bezier(.2,1.2,.4,1);text-align:center}
+.modal.open .sheet{transform:none}
+.close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:var(--bg);font-size:1.1rem;z-index:2}
+.sheet h3{font-size:2rem;margin:0 0 4px;line-height:1.1;padding:0 30px}
+.sheet .cap{margin:0 0 12px;color:var(--soft)}
+
+/* tulips */
+.bouquet{position:relative;width:min(100%,380px);height:360px;margin:0 auto}
+.bouquet svg{position:absolute;left:50%;top:50%;width:220px;transform:translate(-50%,-48%)}
+.bubble{position:absolute;background:var(--bg);border:2px solid var(--pink);border-radius:18px;padding:7px 11px;font-weight:700;font-size:.8rem;max-width:132px;line-height:1.25;animation:bob 4s ease-in-out infinite}
+.bubble:nth-of-type(odd){animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+
+/* vinyl */
+.vinyl{width:min(230px,60vw);aspect-ratio:1;border-radius:50%;margin:6px auto 16px;position:relative;
+  background:repeating-radial-gradient(circle,#2b2128 0 2px,#3a2d35 3px 4px),#2b2128;box-shadow:0 14px 30px rgba(122,59,82,.35);animation:spin 5s linear infinite;animation-play-state:paused}
+.vinyl.play{animation-play-state:running}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 30% 70%,rgba(255,255,255,.14) 75%,transparent 80%)}
+.vinyl .label{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,var(--card) 0 7%,var(--pink) 8%);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.now{font-weight:700;font-size:1.1rem}.artist{color:var(--soft);font-size:.9rem;margin-bottom:12px;min-height:1.3em}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:0 auto 6px;width:min(300px,100%)}
+.bar i{display:block;height:100%;width:0;background:var(--deep);border-radius:8px}
+.times{display:flex;justify-content:space-between;width:min(300px,100%);margin:0 auto 12px;font-size:.78rem;color:var(--soft)}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:14px}
+.ctrl button{width:46px;height:46px;border-radius:50%;background:var(--bg);font-size:1.1rem}
+.ctrl .pp{width:62px;height:62px;background:var(--deep);color:#fff;font-size:1.5rem;box-shadow:0 5px 0 var(--pink)}
+.tracks{list-style:none;padding:0;margin:0;text-align:left}
+.tracks li button{width:100%;display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;font-size:.92rem;transition:background .2s;text-align:left}
+.tracks li button:hover,.tracks li button.cur{background:var(--bg)}
+.tracks li button.cur{color:var(--deep);font-weight:700}
+.tracks small{color:var(--soft)}
+
+/* letter */
+.paper{background:var(--paper);border-radius:10px 22px 22px 10px;padding:26px 18px 18px 42px;position:relative;text-align:left;
+  background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 12px;box-shadow:0 8px 22px rgba(122,59,82,.15)}
+.paper::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:var(--pink)}
+.paper::after{content:"";position:absolute;left:-7px;top:26px;bottom:26px;width:14px;background:radial-gradient(circle,var(--bg) 0 5px,var(--pink) 6px 7px,transparent 8px) 0 0/14px 44px repeat-y}
+.paper p{font-family:var(--script);font-weight:700;font-size:1.1rem;line-height:32px;margin:0 0 32px}
+.paper p:last-of-type{margin-bottom:8px}
+.cat{width:130px;display:block;margin:12px auto 0}
+.chip{display:inline-block;margin-top:14px;padding:10px 22px;border-radius:30px;background:var(--deep);color:#fff;font-weight:700;box-shadow:0 4px 0 var(--pink)}
+
+@media (max-width:380px){.key{width:58px;height:58px}.gift{width:100px}.gift svg{width:92px;height:92px}.gift span{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. INTRO (beating heart) ===== -->
+<section class="screen" id="intro"><div class="in">
+  <svg class="bigheart" id="bigheart" viewBox="0 0 100 90" role="button" tabindex="0" aria-label="Tap the heart to begin">
+    <path d="M50 86 C10 56 2 36 10 20 C18 4 40 4 50 24 C60 4 82 4 90 20 C98 36 90 56 50 86Z" fill="#e0698f"/>
+    <path d="M22 24 C26 16 36 14 42 20" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+  <h1 class="script">I made something for you</h1>
+  <p>Tap the heart to begin 🎀</p>
+</div></section>
+
+<!-- ===== 2. PASSWORD ===== -->
+<section class="screen hide" id="lock"><div class="in">
+  <div class="lock-card">
+    <h1 class="script">Enter our secret code</h1>
+    <p>Only you know this one 💌</p>
+    <div class="dots" id="dots" aria-label="Passcode progress"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+    <div class="pad" id="pad"></div>
+    <div class="hint" id="hint" role="status"></div>
+  </div>
+</div></section>
+
+<!-- ===== 3. PHOTOS + THREE GIFTS ===== -->
+<section class="screen hide" id="gifts"><div class="in">
+  <h2 class="script">You unlocked it!</h2>
+  <p class="sub">Happy birthday, <span id="name"></span> 🎀</p>
+
+  <div class="frames">
+    <figure class="frame" style="--r:-4deg">
+      <div class="ph">
+        <!-- REPLACE IMAGE URL HERE (photo 1): paste a direct link ending in .jpg / .png / .webp, or a file name like photo1.jpg uploaded next to this file -->
+        <img src="" alt="Photo of us" loading="lazy">
+      </div>
+      <figcaption>Us 💗</figcaption>
+    </figure>
+    <figure class="frame" style="--r:4deg">
+      <div class="ph">
+        <!-- REPLACE IMAGE URL HERE (photo 2) -->
+        <img src="" alt="Another photo of us" loading="lazy">
+      </div>
+      <figcaption>Best day ✨</figcaption>
+    </figure>
+  </div>
+
+  <div class="row">
+    <button class="gift" data-m="m1"><span class="seen">💗</span><svg viewBox="0 0 130 130" id="box1"></svg><span>Your favorite tulips</span></button>
+    <button class="gift" data-m="m2"><span class="seen">💗</span><svg viewBox="0 0 130 130" id="box2"></svg><span>A playlist made for you</span></button>
+    <button class="gift" data-m="m3"><span class="seen">💗</span><svg viewBox="0 0 130 130" id="box3"></svg><span>Letter from my heart</span></button>
+  </div>
+  <div class="foot" id="foot">0 of 3 opened</div>
+</div></section>
+
+<button id="mus" aria-label="Pause music">🎵</button>
+
+<!-- ===== GIFT 1: TULIPS ===== -->
+<div class="modal" id="m1" role="dialog" aria-modal="true" aria-label="Your favorite tulips">
+  <div class="sheet">
+    <button class="close" aria-label="Close">✕</button>
+    <h3 class="script">Your favorite tulips</h3>
+    <p class="cap">They never wilt here 🌷</p>
+    <div class="bouquet">
+      <svg viewBox="0 0 200 250" aria-hidden="true">
+        <g stroke="#7fb98a" stroke-width="5" fill="none" stroke-linecap="round">
+          <path d="M100 205 C100 150 62 120 58 82"/><path d="M100 205 C100 150 100 110 100 62"/><path d="M100 205 C100 150 138 120 142 82"/>
+        </g>
+        <g id="tl">
+          <path d="M-20 0 C-26 -30 -10 -44 0 -52 C10 -44 26 -30 20 0 C12 10 -12 10 -20 0Z" fill="#f48fb1"/>
+          <path d="M-20 0 C-22 -26 -8 -40 0 -52 C-4 -30 -6 -12 -2 8 C-10 8 -17 5 -20 0Z" fill="#f06292"/>
+          <path d="M20 0 C22 -26 8 -40 0 -52 C4 -30 6 -12 2 8 C10 8 17 5 20 0Z" fill="#f8bbd0"/>
+        </g>
+        <use href="#tl" x="58" y="82"/><use href="#tl" x="100" y="62"/><use href="#tl" x="142" y="82"/>
+        <path d="M62 195 L138 195 L156 130 L44 130Z" fill="#ffd9e3"/>
+        <path d="M62 195 L100 205 L138 195 L156 130 L100 150 L44 130Z" fill="#f7b6c8"/>
+        <path d="M86 198 L100 176 L114 198 L100 205Z" fill="#a9d6f5"/>
+        <path d="M100 205 L74 232 M100 205 L126 232" stroke="#a9d6f5" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+      <div class="bubble" style="left:0;top:8px">You make every day bloom 🌷</div>
+      <div class="bubble" style="right:0;top:30px">Happy birthday, my favorite person</div>
+      <div class="bubble" style="left:0;top:150px">I'm so lucky to have you</div>
+      <div class="bubble" style="right:0;top:176px">You deserve all the soft things</div>
+      <div class="bubble" style="left:50%;bottom:0;transform:translateX(-50%);text-align:center">Always here for you 💗</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GIFT 2: PLAYLIST ===== -->
+<div class="modal" id="m2" role="dialog" aria-modal="true" aria-label="A playlist made for you">
+  <div class="sheet">
+    <button class="close" aria-label="Close">✕</button>
+    <h3 class="script">A playlist made for you</h3>
+    <p class="cap">Our songs, on repeat 🎶</p>
+    <div class="vinyl" id="vinyl"><div class="label">💗</div></div>
+    <div class="now" id="now"></div><div class="artist" id="artist"></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="times"><span id="cur">0:00</span><span id="tot">0:00</span></div>
+    <div class="ctrl">
+      <button id="prev" aria-label="Previous song">⏮</button>
+      <button class="pp" id="pp" aria-label="Play">▶</button>
+      <button id="next" aria-label="Next song">⏭</button>
+    </div>
+    <ul class="tracks" id="tracks"></ul>
+  </div>
+</div>
+
+<!-- ===== GIFT 3: LETTER ===== -->
+<div class="modal" id="m3" role="dialog" aria-modal="true" aria-label="Letter from my heart">
+  <div class="sheet">
+    <button class="close" aria-label="Close">✕</button>
+    <h3 class="script">Letter from my heart</h3>
+    <div class="paper" style="margin-top:14px">
+      <!-- EDIT YOUR LETTER TEXT BELOW -->
+      <p>Dear <span class="nm"></span>,</p>
+      <p>Happy birthday! I wanted to write this by hand, because some things are too big for a text message.</p>
+      <p>Thank you for every laugh, every late-night talk, and every time you showed up without being asked. You make the world softer.</p>
+      <p>I hope this year is full of tulips, good songs, and people who love you as much as I do.</p>
+      <p>Always yours,<br><span class="from"></span> 💗</p>
+    </div>
+    <svg class="cat" viewBox="0 0 140 130" aria-label="A cat holding a heart">
+      <path d="M32 40 L28 8 L56 28Z M108 40 L112 8 L84 28Z" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M34 34 L33 17 L47 28Z M106 34 L107 17 L93 28Z" fill="#f7b6c8"/>
+      <ellipse cx="70" cy="95" rx="42" ry="30" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3"/>
+      <ellipse cx="70" cy="52" rx="44" ry="34" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3"/>
+      <circle cx="53" cy="50" r="4.5" fill="#7a3b52"/><circle cx="87" cy="50" r="4.5" fill="#7a3b52"/>
+      <circle cx="42" cy="62" r="7" fill="#f7b6c8" opacity=".7"/><circle cx="98" cy="62" r="7" fill="#f7b6c8" opacity=".7"/>
+      <path d="M66 60 L74 60 L70 65Z" fill="#e0698f"/><path d="M70 65 Q64 72 58 67 M70 65 Q76 72 82 67" stroke="#7a3b52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M70 118 C40 98 52 82 70 96 C88 82 100 98 70 118Z" fill="#e0698f" stroke="#7a3b52" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="46" cy="100" rx="11" ry="8" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3"/><ellipse cx="94" cy="100" rx="11" ry="8" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3"/>
+    </svg>
+    <button class="chip" data-close>Close letter</button>
+  </div>
+</div>
+
+<script>
+/* ================= EDIT THESE ================= */
+const CODE='0112';
+const HER_NAME='my best friend';
+const FROM_NAME='Your best friend';
+
+/* SONGS: the first song also plays softly after the heart is tapped.
+   Add or remove lines freely. "d" is only used when no audio link is set. */
+const SONGS=[
+  {t:'Song one',   a:'Artist name', d:204,
+   url:'' /* REPLACE AUDIO URL HERE (direct link to .mp3 / .m4a, or a file name like song1.mp3 uploaded next to this file) */},
+  {t:'Song two',   a:'Artist name', d:187,
+   url:'' /* REPLACE AUDIO URL HERE */},
+  {t:'Song three', a:'Artist name', d:231,
+   url:'' /* REPLACE AUDIO URL HERE */}
+];
+/* ============================================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$('#name').textContent=HER_NAME;
+$$('.nm').forEach(e=>e.textContent=HER_NAME);
+$$('.from').forEach(e=>e.textContent=FROM_NAME);
+
+/* photo frames: show a placeholder when no image URL is set or it fails to load */
+$$('.ph').forEach(p=>{
+  const i=p.querySelector('img'),bad=()=>p.classList.add('empty');
+  if(!i.getAttribute('src'))bad();
+  i.addEventListener('error',bad);
+});
+
+/* ---------- intro ---------- */
+const heart=$('#bigheart');
+function floaters(){
+  for(let k=0;k<16;k++){
+    const f=document.createElement('div');f.className='float';f.textContent=['💗','🌷','💕','🎀'][k%4];
+    f.style.left=Math.random()*100+'vw';f.style.fontSize=(14+Math.random()*22)+'px';
+    f.style.animationDuration=(5+Math.random()*5)+'s';f.style.animationDelay=(Math.random()*4)+'s';
+    $('#intro').appendChild(f);
+  }
+}
+floaters();
+let started=false;
+function begin(){
+  if(started)return;started=true;
+  heart.classList.add('burst');
+  setupAudio();
+  setTimeout(()=>{$('#intro').classList.add('hide');$('#lock').classList.remove('hide')},650);
+}
+heart.addEventListener('click',begin);
+heart.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')begin()});
+
+/* ---------- keypad ---------- */
+let entry='';
+['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{
+  const b=document.createElement('button');
+  b.className='key'+(k===''||k==='⌫'?' ghost':'');b.textContent=k;
+  if(k==='')b.style.visibility='hidden';else b.setAttribute('aria-label',k==='⌫'?'Delete':k);
+  b.onclick=()=>press(k);$('#pad').appendChild(b);
+});
+const render=()=>$$('#dots .dot').forEach((d,i)=>d.classList.toggle('on',i<entry.length));
+function press(k){
+  if(entry.length>=4&&k!=='⌫')return;
+  if(k==='⌫'){entry=entry.slice(0,-1);$('#hint').textContent='';render();return}
+  entry+=k;render();
+  if(entry.length===4)setTimeout(check,260);
+}
+function check(){
+  if(entry===CODE){
+    $('#hint').textContent='Unlocked 💗';
+    setTimeout(()=>{$('#lock').classList.add('hide');$('#gifts').classList.remove('hide')},450);
+  }else{
+    const d=$('#dots');d.classList.add('shake');$('#hint').textContent='Not quite. Try again 🌸';
+    setTimeout(()=>{d.classList.remove('shake');entry='';render()},480);
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(!$('#lock').classList.contains('hide')){
+    if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');
+  }else if(e.key==='Escape')closeAll();
+});
+
+/* ---------- gift boxes ---------- */
+[1,2,3].forEach(n=>{
+  $('#box'+n).innerHTML=`
+  <rect x="18" y="58" width="94" height="62" rx="8" fill="#a9d6f5"/><rect x="18" y="58" width="94" height="14" fill="#8cc4ec"/>
+  <rect x="58" y="58" width="14" height="62" fill="#f7b6c8"/>
+  <g class="lid"><rect x="12" y="40" width="106" height="24" rx="8" fill="#b9e0f8"/><rect x="58" y="40" width="14" height="24" fill="#f7b6c8"/>
+  <path d="M65 40 C40 8 22 30 50 40Z M65 40 C90 8 108 30 80 40Z" fill="#f48fb1"/><circle cx="65" cy="40" r="7" fill="#e0698f"/></g>`;
+});
+
+/* ---------- modals ---------- */
+const opened=new Set();
+function closeAll(){$$('.modal.open').forEach(m=>m.classList.remove('open'))}
+$$('.gift').forEach(g=>g.onclick=()=>{
+  const id=g.dataset.m;$('#'+id).classList.add('open');opened.add(id);g.classList.add('done');
+  $('#foot').textContent=opened.size+' of 3 opened'+(opened.size===3?' 💗 Happy birthday!':'');
+});
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll()}));
+$$('.close,[data-close]').forEach(b=>b.onclick=closeAll);
+
+/* ---------- audio + player ---------- */
+const A=new Audio();A.preload='metadata';
+let cur=0,pos=0,playing=false,timer=null;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const hasUrl=()=>!!SONGS[cur].url;
+const dur=()=>hasUrl()&&isFinite(A.duration)?A.duration:SONGS[cur].d;
+$('#tracks').innerHTML=SONGS.map((s,i)=>`<li><button data-i="${i}"><span>${s.t} <small>${s.a}</small></span><small>${s.url?'':'—'}</small></button></li>`).join('');
+function tick(){$('#cur').textContent=fmt(pos);$('#tot').textContent=fmt(dur());$('#fill').style.width=Math.min(100,pos/dur()*100)+'%'}
+function ui(){
+  $('#vinyl').classList.toggle('play',playing);
+  $('#pp').textContent=playing?'⏸':'▶';$('#pp').setAttribute('aria-label',playing?'Pause':'Play');
+  $('#mus').textContent=playing?'🎵':'🔇';$('#mus').setAttribute('aria-label',playing?'Pause music':'Play music');
+}
+function load(i){
+  cur=(i+SONGS.length)%SONGS.length;pos=0;clearInterval(timer);timer=null;const s=SONGS[cur];
+  if(s.url){A.src=s.url}else{A.removeAttribute('src');A.load()}
+  $('#now').textContent=s.t;$('#artist').textContent=s.url?s.a:s.a+' · add your audio link to hear it';
+  $$('#tracks button').forEach((b,j)=>b.classList.toggle('cur',j===cur));tick();
+}
+function play(){
+  playing=true;
+  if(hasUrl()){A.play().catch(()=>{playing=false;ui()})}
+  else{clearInterval(timer);timer=setInterval(()=>{pos++;if(pos>=SONGS[cur].d){load(cur+1);play();return}tick()},1000)}
+  ui();
+}
+function pause(){playing=false;A.pause();clearInterval(timer);timer=null;ui()}
+A.addEventListener('timeupdate',()=>{pos=A.currentTime;tick()});
+A.addEventListener('loadedmetadata',tick);
+A.addEventListener('ended',()=>{load(cur+1);play()});
+A.addEventListener('error',()=>{if(hasUrl()){playing=false;ui();$('#artist').textContent='This audio link could not load'}});
+const toggle=()=>playing?pause():play();
+$('#pp').onclick=toggle;$('#mus').onclick=toggle;
+$('#next').onclick=()=>{const p=playing;load(cur+1);if(p)play()};
+$('#prev').onclick=()=>{const p=playing;load(cur-1);if(p)play()};
+$('#tracks').onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.i);play()}};
+load(0);
+
+/* audio can only start after a tap, so it begins when the heart is tapped */
+function setupAudio(){
+  if(SONGS.some(s=>s.url))$('#mus').classList.add('show');
+  if(SONGS[0].url)play();
+}
+</script>
+</body>
+</html>
