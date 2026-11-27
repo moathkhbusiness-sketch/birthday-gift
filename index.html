@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0610">
+<title>For You 💗</title>
+<style>
+/* ===== Self-contained: no external fonts, scripts or libraries =====
+   Files to place next to this index.html: intro.mp3, song1.mp3, song2.mp3, song3.mp3, photo1.jpg, photo2.jpg */
+:root{
+  --bg:#fde8ee;--bg2:#fff3f6;--card:#fff8fa;--pink:#f7b6c8;--deep:#e0698f;--ink:#7a3b52;--soft:#b98396;
+  --paper:#fffaf3;--line:#f3d6de;
+  --script:'Segoe Script','Bradley Hand','Snell Roundhand','Apple Chancery','Comic Sans MS',cursive;
+  --sans:ui-rounded,'SF Pro Rounded','Nunito','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#2a1720;--bg2:#35202a;--card:#3d2530;--pink:#a8546f;--deep:#f08bab;--ink:#fbd9e3;--soft:#d6a0b3;--paper:#4a2e39;--line:#5c3a48}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:600;overflow:hidden;
+  background-image:radial-gradient(circle at 15% 15%,var(--bg2) 0,transparent 40%),radial-gradient(circle at 85% 90%,var(--bg2) 0,transparent 45%)}
+.script{font-family:var(--script);font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.screen{position:fixed;inset:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;
+  padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));
+  transition:opacity .7s ease,transform .7s ease,visibility .7s}
+.screen>.in{margin:auto;display:flex;flex-direction:column;align-items:center;width:100%}
+.screen.hide{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.06)}
+#gifts.hide{transform:scale(.94)}
+
+/* ---------- INTRO (dark bloom scene) ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 55%,#24101f 0%,#0a0610 65%);color:#ffe9f2;
+  font-family:Georgia,"Times New Roman",serif;overflow:hidden;transition:opacity 1.1s ease,visibility 1.1s}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#flower{position:absolute;left:50%;bottom:14vh;height:60vh;max-height:600px;transform:translateX(-50%);overflow:visible;-webkit-tap-highlight-color:transparent}
+#flower.ready{cursor:pointer;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 22px rgba(255,143,184,.75))}}
+#flower:focus-visible,#go:focus-visible{outline:2px solid #fff;outline-offset:6px}
+#msg{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 13vh);transform:translateX(-50%);width:min(92vw,560px);min-height:2.6em;text-align:center;z-index:3;
+  font-family:"Segoe Script","Bradley Hand","Snell Roundhand","Apple Chancery","Brush Script MT",cursive;font-size:clamp(24px,min(8.4vw,7vh),46px);line-height:1.3;color:#ffe9f2;
+  text-shadow:0 0 18px rgba(255,143,184,.55),0 2px 10px rgba(10,6,16,.85)}
+#msg .ln{display:block;white-space:nowrap}
+.ch{display:inline-block;animation:ink .55s ease both}
+@keyframes ink{from{opacity:0;filter:blur(4px);transform:translateY(5px) scale(.96)}to{opacity:1;filter:none;transform:none}}
+.caret{display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:#ffb3cf;animation:blink 1s steps(2) infinite}
+.caret.gone{display:none}
+@keyframes blink{50%{opacity:0}}
+#go{position:absolute;left:50%;bottom:calc(5vh + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);opacity:0;pointer-events:none;font:600 18px Georgia,serif;color:#3b0f26;
+  background:linear-gradient(#ffc2d8,#ff8fb8);border-radius:999px;padding:14px 34px;box-shadow:0 0 30px rgba(255,143,184,.45);transition:opacity 1s,transform 1s;z-index:5}
+#go.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+/* flower timeline (seconds): stem 0-2.4, leaves 1.2-2.6, petals 2.4-6.35 */
+#flower *{animation-fill-mode:both;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+.play #stem{stroke-dasharray:1;animation:draw 2.4s linear}
+.play .leaf{animation:grow 1.4s var(--d)}
+.play .p{animation:open 1.7s var(--d)}
+.play #core{animation:pop 1s 4.5s}
+#flower .p,#flower .leaf,#core{opacity:0}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:rotate(var(--r)) scale(0);opacity:0}to{transform:rotate(var(--r)) scale(1);opacity:1}}
+@keyframes open{from{transform:rotate(calc(var(--r) - 28deg)) scale(.04);opacity:0}60%{opacity:1}to{transform:rotate(var(--r)) scale(1);opacity:1}}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#flower *{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* ---------- GLOBAL TAP HEART (hollow pink outline) ---------- */
+.tap-heart{position:fixed;width:24px;height:24px;margin:-12px 0 0 -12px;pointer-events:none;z-index:99999;animation:tapheart .8s ease-out forwards}
+.tap-heart svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes tapheart{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-14px) scale(1.7);opacity:0}}
+
+/* ---------- LOCK ---------- */
+.lock-card{background:var(--card);border-radius:36px;padding:32px 28px 26px;width:min(340px,100%);text-align:center;
+  box-shadow:0 18px 50px rgba(224,105,143,.22);border:2px solid var(--line)}
+.lock-card h1{font-size:2.1rem;margin:0 0 4px;line-height:1.1}
+.lock-card p{margin:0 0 20px;color:var(--soft);font-size:.95rem}
+.dots{display:flex;justify-content:center;gap:16px;margin-bottom:24px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--deep);transition:background .2s,transform .2s}
+.dot.on{background:var(--deep);transform:scale(1.15)}
+.dots.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;justify-items:center}
+.key{width:64px;height:64px;border-radius:50%;background:var(--bg);font-size:1.5rem;font-weight:700;box-shadow:0 4px 0 var(--pink);transition:transform .1s,box-shadow .1s,background .2s}
+.key:active{transform:translateY(4px);box-shadow:0 0 0 var(--pink);background:var(--pink)}
+.key.ghost{background:none;box-shadow:none;font-size:1.3rem;color:var(--soft)}
+.hint{margin-top:16px;font-size:.85rem;color:var(--soft);min-height:1.2em}
+
+/* ---------- GIFTS + PHOTO FRAMES ---------- */
+#gifts h2{font-size:clamp(2.1rem,8vw,3.2rem);margin:0;text-align:center}
+#gifts .sub{margin:4px 0 20px;color:var(--soft);text-align:center}
+.frames{display:flex;gap:clamp(14px,5vw,40px);justify-content:center;margin-bottom:26px}
+.frame{margin:0;background:#fff;padding:10px 10px 8px;border-radius:6px;width:clamp(130px,38vw,180px);transform:rotate(var(--r));
+  box-shadow:0 10px 24px rgba(122,59,82,.25);transition:transform .3s}
+.frame:hover{transform:rotate(0) scale(1.04)}
+.ph{aspect-ratio:1;border-radius:3px;overflow:hidden;background:linear-gradient(135deg,var(--pink),#fbd3df);display:flex;align-items:center;justify-content:center;font-size:2rem}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.empty img{display:none}
+.ph.empty::after{content:"📷"}
+.frame figcaption{font-family:var(--script);font-weight:700;color:#7a3b52;text-align:center;padding-top:6px;font-size:1.05rem}
+.row{display:flex;gap:clamp(8px,3vw,40px);flex-wrap:wrap;justify-content:center}
+.gift{display:flex;flex-direction:column;align-items:center;gap:8px;width:128px;position:relative}
+.gift svg{width:112px;height:112px;overflow:visible;filter:drop-shadow(0 10px 12px rgba(111,176,220,.35));transition:transform .3s}
+.gift:hover svg{transform:translateY(-6px) rotate(-3deg)}
+.gift .lid{transition:transform .35s}
+.gift:hover .lid{transform:translateY(-7px) rotate(-4deg)}
+.gift span{font-weight:700;font-size:.9rem;text-align:center;line-height:1.25}
+.gift .seen{position:absolute;top:0;right:8px;font-size:1.2rem;opacity:0;transition:opacity .3s}
+.gift.done .seen{opacity:1}
+.foot{margin-top:22px;color:var(--soft);font-size:.9rem}
+
+/* ---------- MUSIC BUTTON ---------- */
+#mus{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;
+  background:var(--card);border:2px solid var(--line);font-size:1.3rem;box-shadow:0 6px 16px rgba(224,105,143,.3);display:none}
+#mus.show{display:block}
+
+/* ---------- MODALS ---------- */
+.modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:14px;
+  background:rgba(122,59,82,.35);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.modal.open{opacity:1;visibility:visible}
+.sheet{background:var(--card);border-radius:30px;width:min(560px,100%);max-height:100%;overflow-y:auto;padding:26px 20px 24px;position:relative;
+  border:2px solid var(--line);transform:translateY(30px) scale(.94);transition:transform .45s cubic-bezier(.2,1.2,.4,1);text-align:center}
+.modal.open .sheet{transform:none}
+.close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:var(--bg);font-size:1.1rem;z-index:2}
+.sheet h3{font-size:2rem;margin:0 0 4px;line-height:1.1;padding:0 30px}
+.sheet .cap{margin:0 0 12px;color:var(--soft)}
+
+/* lily bouquet + 6 messages (grid so nothing overlaps on small phones) */
+.bouquet{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;align-items:center;width:100%;margin:0 auto}
+.bouquet svg{grid-column:1/-1;justify-self:center;width:min(190px,60%)}
+.bubble{background:var(--bg);border:2px solid var(--pink);border-radius:18px;padding:8px 11px;font-weight:700;font-size:.82rem;line-height:1.3;animation:bob 4s ease-in-out infinite}
+.bubble:nth-of-type(odd){animation-delay:-2s;rotate:-1.2deg}.bubble:nth-of-type(even){rotate:1.2deg}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+/* vinyl */
+.vinyl{width:min(230px,60vw);aspect-ratio:1;border-radius:50%;margin:6px auto 16px;position:relative;
+  background:repeating-radial-gradient(circle,#2b2128 0 2px,#3a2d35 3px 4px),#2b2128;box-shadow:0 14px 30px rgba(122,59,82,.35);animation:spin 5s linear infinite;animation-play-state:paused}
+.vinyl.play{animation-play-state:running}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 20%,rgba(255,255,255,.14) 25%,transparent 30% 70%,rgba(255,255,255,.14) 75%,transparent 80%)}
+.vinyl .label{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle,var(--card) 0 7%,var(--pink) 8%);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.now{font-weight:700;font-size:1.1rem}.artist{color:var(--soft);font-size:.9rem;margin-bottom:12px;min-height:1.3em}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:0 auto 6px;width:min(300px,100%)}
+.bar i{display:block;height:100%;width:0;background:var(--deep);border-radius:8px}
+#seek{-webkit-appearance:none;appearance:none;display:block;width:min(300px,100%);height:28px;margin:0 auto 2px;padding:0;background:transparent;cursor:pointer;--pct:0%;touch-action:pan-y}
+#seek::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(to right,var(--deep) var(--pct),var(--line) var(--pct))}
+#seek::-moz-range-track{height:8px;border-radius:8px;background:var(--line)}
+#seek::-moz-range-progress{height:8px;border-radius:8px;background:var(--deep)}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--deep);border:3px solid var(--card);box-shadow:0 2px 6px rgba(122,59,82,.4);margin-top:-7px}
+#seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--deep);border:3px solid var(--card)}
+#seek:disabled{opacity:.5;cursor:default}
+#seek:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+.times{display:flex;justify-content:space-between;width:min(300px,100%);margin:0 auto 12px;font-size:.78rem;color:var(--soft)}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:14px}
+.ctrl button{width:46px;height:46px;border-radius:50%;background:var(--bg);font-size:1.1rem}
+.ctrl .pp{width:62px;height:62px;background:var(--deep);color:#fff;font-size:1.5rem;box-shadow:0 5px 0 var(--pink)}
+.tracks{list-style:none;padding:0;margin:0;text-align:left}
+.tracks li button{width:100%;display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;font-size:.92rem;transition:background .2s;text-align:left}
+.tracks li button:hover,.tracks li button.cur{background:var(--bg)}
+.tracks li button.cur{color:var(--deep);font-weight:700}
+.tracks small{color:var(--soft)}
+
+/* letter */
+.paper{background:var(--paper);border-radius:10px 22px 22px 10px;padding:26px 18px 18px 42px;position:relative;text-align:left;
+  background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 12px;box-shadow:0 8px 22px rgba(122,59,82,.15)}
+.paper::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:var(--pink)}
+.paper::after{content:"";position:absolute;left:-7px;top:26px;bottom:26px;width:14px;background:radial-gradient(circle,var(--bg) 0 5px,var(--pink) 6px 7px,transparent 8px) 0 0/14px 44px repeat-y}
+.paper p{font-family:var(--script);font-weight:700;font-size:1.1rem;line-height:32px;margin:0 0 32px}
+.paper p:last-of-type{margin-bottom:8px}
+.cat{width:130px;display:block;margin:12px auto 0}
+.chip{display:inline-block;margin-top:14px;padding:10px 22px;border-radius:30px;background:var(--deep);color:#fff;font-weight:700;box-shadow:0 4px 0 var(--pink)}
+
+@media (max-width:380px){.key{width:58px;height:58px}.gift{width:100px}.gift svg{width:92px;height:92px}.gift span{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){body>:not(#intro),body>:not(#intro) *{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== 1. INTRO (dark bloom scene: flower + falling hearts, stars, lilies) ===== -->
+<section id="intro" class="play">
+  <canvas id="fx"></canvas>
+  <div id="msg" role="heading" aria-level="1" aria-label="Happy birthday my little fofo 🎂"><span class="ln" id="l1" aria-hidden="true"></span><span class="ln" id="l2" aria-hidden="true"></span></div>
+  <svg id="flower" role="img" viewBox="0 0 400 640" aria-label="A pink flower blooming">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f06a9f"/><stop offset="1" stop-color="#ffc9dd"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2548d"/><stop offset="1" stop-color="#ffb0cf"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d63f7b"/><stop offset="1" stop-color="#ff95bd"/></linearGradient>
+      <radialGradient id="gc"><stop offset="0" stop-color="#ffe7a8"/><stop offset="1" stop-color="#f0a85a"/></radialGradient>
+    </defs>
+    <path id="stem" pathLength="1" d="M200 625 C 190 540 212 470 200 380 C 196 350 200 335 200 322" fill="none" stroke="#4fae6a" stroke-width="3.5" stroke-linecap="round"/>
+    <g transform="translate(198 540)"><path class="leaf" style="--r:-35deg;--d:1.3s" d="M0 0 C-50 -8 -88 -40 -96 -78 C-52 -74 -16 -46 0 0Z" fill="#3f9a5c"/></g>
+    <g transform="translate(203 450)"><path class="leaf" style="--r:30deg;--d:1.7s" d="M0 0 C50 -8 84 -36 92 -72 C50 -68 16 -42 0 0Z" fill="#46a566"/></g>
+    <g transform="translate(200 322)">
+      <g fill-opacity=".94" stroke="rgba(255,235,243,.35)" stroke-width="1">
+        <!-- outer layer -->
+        <path class="p" style="--r:0deg;--d:2.4s"   fill="url(#g1)" d="M0 0C-34-26-34-92 0-120C34-92 34-26 0 0Z"/>
+        <path class="p" style="--r:45deg;--d:2.55s"  fill="url(#g1)" d="M0 0C-34-26-34-92 0-120C34-92 34-26 0 0Z"/>
+        <path class="p" style="--r:90deg;--d:2.7s"  fill="url(#g1)" d="M0 0C-34-26-34-92 0-120C34-92 34-26 0 0Z"/>
+        <path class="p" style="--r:135deg;--d:2.85s" fill="url(#g1)" d="M0 0C-34-26-34-92 0-120C34-92 34-26 0 0Z"/>
+        <path class="p" style="--r:180deg;--d:3s"   fill="url(#g1)" d="M0 0C-34-26-34-92 0-120C34-92 34-26 0 0Z"/>
+        <path class="p" style="--r:225deg;--d:3.15s" fill="url(#g1)" d="M0 0C-34-26-34-92 0-120C34-92 34-26 0 0Z"/>
+        <path class="p" style="--r:270deg;--d:3.3s" fill="url(#g1)" d="M0 0C-34-26-34-92 0-120C34-92 34-26 0 0Z"/>
+        <path class="p" style="--r:315deg;--d:3.45s" fill="url(#g1)" d="M0 0C-34-26-34-92 0-120C34-92 34-26 0 0Z"/>
+        <!-- middle layer -->
+        <path class="p" style="--r:22deg;--d:3.1s"  fill="url(#g2)" d="M0 0C-28-20-28-72 0-96C28-72 28-20 0 0Z"/>
+        <path class="p" style="--r:67deg;--d:3.25s" fill="url(#g2)" d="M0 0C-28-20-28-72 0-96C28-72 28-20 0 0Z"/>
+        <path class="p" style="--r:112deg;--d:3.4s" fill="url(#g2)" d="M0 0C-28-20-28-72 0-96C28-72 28-20 0 0Z"/>
+        <path class="p" style="--r:157deg;--d:3.55s" fill="url(#g2)" d="M0 0C-28-20-28-72 0-96C28-72 28-20 0 0Z"/>
+        <path class="p" style="--r:202deg;--d:3.7s" fill="url(#g2)" d="M0 0C-28-20-28-72 0-96C28-72 28-20 0 0Z"/>
+        <path class="p" style="--r:247deg;--d:3.85s" fill="url(#g2)" d="M0 0C-28-20-28-72 0-96C28-72 28-20 0 0Z"/>
+        <path class="p" style="--r:292deg;--d:4s"   fill="url(#g2)" d="M0 0C-28-20-28-72 0-96C28-72 28-20 0 0Z"/>
+        <path class="p" style="--r:337deg;--d:4.15s" fill="url(#g2)" d="M0 0C-28-20-28-72 0-96C28-72 28-20 0 0Z"/>
+        <!-- inner layer -->
+        <path class="p" style="--r:0deg;--d:3.9s"   fill="url(#g3)" d="M0 0C-22-14-22-50 0-68C22-50 22-14 0 0Z"/>
+        <path class="p" style="--r:60deg;--d:4.05s"  fill="url(#g3)" d="M0 0C-22-14-22-50 0-68C22-50 22-14 0 0Z"/>
+        <path class="p" style="--r:120deg;--d:4.2s" fill="url(#g3)" d="M0 0C-22-14-22-50 0-68C22-50 22-14 0 0Z"/>
+        <path class="p" style="--r:180deg;--d:4.35s" fill="url(#g3)" d="M0 0C-22-14-22-50 0-68C22-50 22-14 0 0Z"/>
+        <path class="p" style="--r:240deg;--d:4.5s" fill="url(#g3)" d="M0 0C-22-14-22-50 0-68C22-50 22-14 0 0Z"/>
+        <path class="p" style="--r:300deg;--d:4.65s" fill="url(#g3)" d="M0 0C-22-14-22-50 0-68C22-50 22-14 0 0Z"/>
+      </g>
+      <circle id="core" r="13" fill="url(#gc)"/>
+    </g>
+  </svg>
+  <button id="go" type="button">Tap the flower 🌸</button>
+</section>
+
+<!-- ===== 2. PASSWORD ===== -->
+<section class="screen hide" id="lock"><div class="in">
+  <div class="lock-card">
+    <h1 class="script">Enter our secret code</h1>
+    <p>Only you know this one 💌</p>
+    <div class="dots" id="dots" aria-label="Passcode progress"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+    <div class="pad" id="pad"></div>
+    <div class="hint" id="hint" role="status"></div>
+  </div>
+</div></section>
+
+<!-- ===== 3. PHOTOS + THREE GIFTS ===== -->
+<section class="screen hide" id="gifts"><div class="in">
+  <h2 class="script">You unlocked it!</h2>
+  <p class="sub">Happy birthday, <span id="name"></span> 🎀</p>
+
+  <div class="frames">
+    <figure class="frame" style="--r:-4deg">
+      <div class="ph">
+        <!-- REPLACE IMAGE HERE (photo 1): change "photo1.jpg" below to your own file name (.jpg / .png / .webp) or a direct image link -->
+        <img src="photo1.jpg" alt="Photo of us">
+      </div>
+      <figcaption>Us 💗</figcaption>
+    </figure>
+    <figure class="frame" style="--r:4deg">
+      <div class="ph">
+        <!-- REPLACE IMAGE HERE (photo 2): change "photo2.jpg" below to your own file name or link -->
+        <img src="photo2.jpg" alt="Another photo of us">
+      </div>
+      <figcaption>Best day ✨</figcaption>
+    </figure>
+  </div>
+
+  <div class="row">
+    <button class="gift" data-m="m1"><span class="seen">💗</span><svg viewBox="0 0 130 130" id="box1"></svg><span>Your favorite lilies</span></button>
+    <button class="gift" data-m="m2"><span class="seen">💗</span><svg viewBox="0 0 130 130" id="box2"></svg><span>A playlist made for you</span></button>
+    <button class="gift" data-m="m3"><span class="seen">💗</span><svg viewBox="0 0 130 130" id="box3"></svg><span>Letter from my heart</span></button>
+  </div>
+  <div class="foot" id="foot">0 of 3 opened</div>
+</div></section>
+
+<button id="mus" aria-label="Pause music">🎵</button>
+
+<!-- INTRO MUSIC: REPLACE AUDIO HERE - change "intro.mp3" to your own file name. Starts when the flower is tapped. -->
+<audio id="introAud" src="intro.mp3" loop preload="auto"></audio>
+
+<!-- ===== GIFT 1: LILIES ===== -->
+<div class="modal" id="m1" role="dialog" aria-modal="true" aria-label="Your Favorite Lilies">
+  <div class="sheet">
+    <button class="close" aria-label="Close">✕</button>
+    <h3 class="script">Your Favorite Lilies</h3>
+    <p class="cap">They never wilt here 🤍</p>
+    <div class="bouquet">
+      <!-- EDIT THE 6 MESSAGES BELOW -->
+      <div class="bubble">Your smile makes every ordinary day feel special ✨</div>
+      <div class="bubble">The gentlest soul and the prettiest heart I know 🌸</div>
+      <svg viewBox="0 0 200 250" aria-hidden="true">
+        <defs>
+          <linearGradient id="lp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffc4d9"/><stop offset=".55" stop-color="#ffeef4"/><stop offset="1" stop-color="#fffafc"/></linearGradient>
+          <g id="ly">
+            <g fill="url(#lp)" stroke="#f2a9c4" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M0 0C11-10 15-30 0-48C-15-30-11-10 0 0Z" transform="rotate(30)"/><path d="M0 0C11-10 15-30 0-48C-15-30-11-10 0 0Z" transform="rotate(150)"/><path d="M0 0C11-10 15-30 0-48C-15-30-11-10 0 0Z" transform="rotate(270)"/>
+              <path d="M0 0C12-11 16-32 0-52C-16-32-12-11 0 0Z"/><path d="M0 0C12-11 16-32 0-52C-16-32-12-11 0 0Z" transform="rotate(120)"/><path d="M0 0C12-11 16-32 0-52C-16-32-12-11 0 0Z" transform="rotate(240)"/>
+            </g>
+            <g stroke="#f08ab0" stroke-width="1.4" stroke-linecap="round"><path d="M0-4V-26"/><path d="M0-4V-26" transform="rotate(120)"/><path d="M0-4V-26" transform="rotate(240)"/></g>
+            <g stroke="#c98a3a" stroke-width="1.3" stroke-linecap="round"><path d="M0 0L-9-17"/><path d="M0 0L-2-20"/><path d="M0 0L6-18"/><path d="M0 0L11-12"/></g>
+            <g fill="#e8a24a"><circle cx="-9" cy="-17" r="2.4"/><circle cx="-2" cy="-20" r="2.4"/><circle cx="6" cy="-18" r="2.4"/><circle cx="11" cy="-12" r="2.4"/></g>
+          </g>
+        </defs>
+        <g stroke="#7fb98a" stroke-width="5" fill="none" stroke-linecap="round">
+          <path d="M100 205 C100 150 62 125 56 90"/><path d="M100 205 C100 150 100 110 100 66"/><path d="M100 205 C100 150 138 125 144 90"/>
+        </g>
+        <path d="M82 170 C60 160 48 140 52 126 C70 130 82 148 82 170Z" fill="#7fb98a"/><path d="M118 168 C140 158 152 138 148 124 C130 128 118 146 118 168Z" fill="#8cc79a"/>
+        <use href="#ly" transform="translate(56 90) rotate(-12) scale(.8)"/><use href="#ly" transform="translate(144 90) rotate(12) scale(.8)"/><use href="#ly" transform="translate(100 64) scale(.9)"/>
+        <path d="M62 195 L138 195 L156 130 L44 130Z" fill="#ffd9e3"/>
+        <path d="M62 195 L100 205 L138 195 L156 130 L100 150 L44 130Z" fill="#f7b6c8"/>
+        <path d="M86 198 L100 176 L114 198 L100 205Z" fill="#a9d6f5"/>
+        <path d="M100 205 L74 232 M100 205 L126 232" stroke="#a9d6f5" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+      <div class="bubble">Every moment with you is my favorite memory 🤍</div>
+      <div class="bubble">Just like lilies, you bring pure beauty and calm wherever you go 🌷</div>
+      <div class="bubble">Thank you for being my safe place and my best friend 💫</div>
+      <div class="bubble">Wishing you a year as bright, soft, and wonderful as you are 🎂</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GIFT 2: PLAYLIST ===== -->
+<div class="modal" id="m2" role="dialog" aria-modal="true" aria-label="A playlist made for you">
+  <div class="sheet">
+    <button class="close" aria-label="Close">✕</button>
+    <h3 class="script">A playlist made for you</h3>
+    <p class="cap">Our songs, on repeat 🎶</p>
+    <div class="vinyl" id="vinyl"><div class="label">💗</div></div>
+    <div class="now" id="now" dir="auto"></div><div class="artist" id="artist"></div>
+    <!-- SEEK BAR: drag or tap anywhere on it to jump to any second of the song -->
+    <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Seek through the song">
+    <div class="times"><span id="cur">0:00</span><span id="tot">0:00</span></div>
+    <div class="ctrl">
+      <button id="prev" aria-label="Previous song">⏮</button>
+      <button class="pp" id="pp" aria-label="Play">▶</button>
+      <button id="next" aria-label="Next song">⏭</button>
+    </div>
+    <ul class="tracks" id="tracks"></ul>
+  </div>
+</div>
+
+<!-- ===== GIFT 3: LETTER ===== -->
+<div class="modal" id="m3" role="dialog" aria-modal="true" aria-label="Letter from my heart">
+  <div class="sheet">
+    <button class="close" aria-label="Close">✕</button>
+    <h3 class="script">Letter from my heart</h3>
+    <div class="paper" style="margin-top:14px">
+      <!-- EDIT YOUR LETTER TEXT BELOW -->
+      <p>Happy Birthday, my little fofo 🎂🤍</p>
+      <p>Today isn't just another date on the calendar—it's the day the sweetest, kindest person came into this world and made my life infinitely brighter.</p>
+      <p>Watching you smile, hearing your laugh, and sharing all the little moments with you are things I never take for granted. You have this effortless way of making everything feel calmer, warmer, and happier just by being yourself.</p>
+      <p>On your special day, I hope every wish you make comes true, and I hope you always feel as loved, cherished, and appreciated as you make me feel every single day. Here’s to more laughs, more memories, and many more birthdays together.</p>
+      <p>Forever yours 🤍</p>
+    </div>
+    <svg class="cat" viewBox="0 0 140 130" aria-label="A cat holding a heart">
+      <path d="M32 40 L28 8 L56 28Z M108 40 L112 8 L84 28Z" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M34 34 L33 17 L47 28Z M106 34 L107 17 L93 28Z" fill="#f7b6c8"/>
+      <ellipse cx="70" cy="95" rx="42" ry="30" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3"/>
+      <ellipse cx="70" cy="52" rx="44" ry="34" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3"/>
+      <circle cx="53" cy="50" r="4.5" fill="#7a3b52"/><circle cx="87" cy="50" r="4.5" fill="#7a3b52"/>
+      <circle cx="42" cy="62" r="7" fill="#f7b6c8" opacity=".7"/><circle cx="98" cy="62" r="7" fill="#f7b6c8" opacity=".7"/>
+      <path d="M66 60 L74 60 L70 65Z" fill="#e0698f"/><path d="M70 65 Q64 72 58 67 M70 65 Q76 72 82 67" stroke="#7a3b52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M70 118 C40 98 52 82 70 96 C88 82 100 98 70 118Z" fill="#e0698f" stroke="#7a3b52" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="46" cy="100" rx="11" ry="8" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3"/><ellipse cx="94" cy="100" rx="11" ry="8" fill="#f6c9a8" stroke="#7a3b52" stroke-width="3"/>
+    </svg>
+    <button class="chip" data-close>Close letter</button>
+  </div>
+</div>
+
+<script>
+/* ================= EDIT THESE ================= */
+const CODE='0112';
+const HER_NAME='my little fofo';
+
+/* PLAYLIST - REPLACE AUDIO HERE: change song1.mp3 / song2.mp3 / song3.mp3 to your own file names
+   (or direct links). Keep the files next to this index.html. */
+const SONGS=[
+  {t:'Coming Up Roses',                     a:'',            d:200, url:'song1.mp3'},
+  {t:'عالم خيالي (Remix 3alam Khayale)',     a:'',            d:200, url:'song2.mp3'},
+  {t:'Fade Into You',                       a:'Mazzy Star',  d:230, url:'song3.mp3'}
+];
+/* ============================================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$('#name').textContent=HER_NAME;
+
+/* photo frames: placeholder shows if the image is missing */
+$$('.ph').forEach(p=>{
+  const i=p.querySelector('img'),bad=()=>p.classList.add('empty');
+  if(!i.getAttribute('src'))bad();
+  i.addEventListener('error',bad);
+});
+
+/* ---------- global fingertip heart (every tap/click, never blocks buttons) ---------- */
+const HEART_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.2 3.5 9.4C3.5 6.5 5.7 4.5 8.2 4.5c1.6 0 3 .8 3.8 2.1.8-1.3 2.2-2.1 3.8-2.1 2.5 0 4.7 2 4.7 4.9 0 5.8-8.5 11.1-8.5 11.1z" fill="none" stroke="#ff5fa2" stroke-width="2" stroke-linejoin="round"/></svg>';
+function tapHeart(x,y){
+  const h=document.createElement('div');h.className='tap-heart';h.style.left=x+'px';h.style.top=y+'px';h.innerHTML=HEART_SVG;
+  document.body.appendChild(h);
+  const rm=()=>h.remove();h.addEventListener('animationend',rm);setTimeout(rm,1000);
+}
+if(window.PointerEvent)document.addEventListener('pointerdown',e=>tapHeart(e.clientX,e.clientY),{passive:true,capture:true});
+else document.addEventListener('touchstart',e=>{for(const t of e.changedTouches)tapHeart(t.clientX,t.clientY)},{passive:true,capture:true});
+
+/* ---------- leaving the intro: unlock intro.mp3, go to password screen ---------- */
+let started=false;
+function leaveIntro(){
+  if(started)return;started=true;
+  introAud.play().catch(()=>{});            /* must run inside the tap, so the browser allows sound */
+  $('#mus').classList.add('show');
+  $('#intro').classList.add('out');
+  $('#lock').classList.remove('hide');
+}
+
+/* ---------- keypad ---------- */
+let entry='';
+['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{
+  const b=document.createElement('button');
+  b.className='key'+(k===''||k==='⌫'?' ghost':'');b.textContent=k;
+  if(k==='')b.style.visibility='hidden';else b.setAttribute('aria-label',k==='⌫'?'Delete':k);
+  b.onclick=()=>press(k);$('#pad').appendChild(b);
+});
+const render=()=>$$('#dots .dot').forEach((d,i)=>d.classList.toggle('on',i<entry.length));
+function press(k){
+  if(entry.length>=4&&k!=='⌫')return;
+  if(k==='⌫'){entry=entry.slice(0,-1);$('#hint').textContent='';render();return}
+  entry+=k;render();
+  if(entry.length===4)setTimeout(check,260);
+}
+function check(){
+  if(entry===CODE){
+    $('#hint').textContent='Unlocked 💗';
+    setTimeout(()=>{$('#lock').classList.add('hide');$('#gifts').classList.remove('hide')},450);
+  }else{
+    const d=$('#dots');d.classList.add('shake');$('#hint').textContent='Not quite. Try again 🌸';
+    setTimeout(()=>{d.classList.remove('shake');entry='';render()},480);
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(!$('#lock').classList.contains('hide')){
+    if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');
+  }else if(e.key==='Escape')closeAll();
+});
+
+/* ---------- gift boxes ---------- */
+[1,2,3].forEach(n=>{
+  $('#box'+n).innerHTML=`
+  <rect x="18" y="58" width="94" height="62" rx="8" fill="#a9d6f5"/><rect x="18" y="58" width="94" height="14" fill="#8cc4ec"/>
+  <rect x="58" y="58" width="14" height="62" fill="#f7b6c8"/>
+  <g class="lid"><rect x="12" y="40" width="106" height="24" rx="8" fill="#b9e0f8"/><rect x="58" y="40" width="14" height="24" fill="#f7b6c8"/>
+  <path d="M65 40 C40 8 22 30 50 40Z M65 40 C90 8 108 30 80 40Z" fill="#f48fb1"/><circle cx="65" cy="40" r="7" fill="#e0698f"/></g>`;
+});
+
+/* ---------- modals ---------- */
+const opened=new Set();
+function closeAll(){$$('.modal.open').forEach(m=>m.classList.remove('open'))}
+$$('.gift').forEach(g=>g.onclick=()=>{
+  const id=g.dataset.m;$('#'+id).classList.add('open');opened.add(id);g.classList.add('done');
+  $('#foot').textContent=opened.size+' of 3 opened'+(opened.size===3?' 💗 Happy birthday!':'');
+});
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll()}));
+$$('.close,[data-close]').forEach(b=>b.onclick=closeAll);
+
+/* ---------- audio: intro music + playlist (never overlap) ---------- */
+const introAud=$('#introAud');
+introAud.volume=0.2;                         /* gentle background level (~20%). Note: iPhone/iPad ignore JS volume and use the device volume. */
+/* try to start right as the flower begins forming; if the browser blocks it, start on the very first tap/click/key */
+introAud.play().catch(()=>{});
+(function(){
+  const evs=['pointerdown','touchend','click','keydown'];
+  function kick(e){
+    if(e.target&&e.target.closest&&e.target.closest('#mus'))return;   /* don't fight the music button */
+    if(playing||!introAud.paused){stop();return}
+    introAud.play().then(stop).catch(()=>{});
+  }
+  function stop(){evs.forEach(ev=>document.removeEventListener(ev,kick,true))}
+  evs.forEach(ev=>document.addEventListener(ev,kick,true));
+})();
+const A=new Audio();A.preload='metadata';
+let cur=0,pos=0,playing=false,timer=null;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const hasUrl=()=>!!SONGS[cur].url;
+const dur=()=>hasUrl()&&isFinite(A.duration)?A.duration:SONGS[cur].d;
+const seek=$('#seek');let dragging=false;   /* dragging = user is scrubbing, so playback updates must not move the thumb */
+$('#tracks').innerHTML=SONGS.map((s,i)=>`<li><button data-i="${i}"><span dir="auto">${s.t} <small>${s.a}</small></span><small>${s.url?'':'—'}</small></button></li>`).join('');
+function tick(){
+  const d=dur();
+  seek.disabled=hasUrl()&&!isFinite(A.duration);          /* wait for the file's real length before allowing seeking */
+  if(!dragging)seek.value=d?Math.min(1000,pos/d*1000):0;
+  seek.style.setProperty('--pct',(seek.value/10)+'%');
+  $('#cur').textContent=fmt(pos);$('#tot').textContent=fmt(d);
+}
+function ui(){
+  const any=playing||!introAud.paused;
+  $('#vinyl').classList.toggle('play',playing);
+  $('#pp').textContent=playing?'⏸':'▶';$('#pp').setAttribute('aria-label',playing?'Pause':'Play');
+  $('#mus').textContent=any?'🎵':'🔇';$('#mus').setAttribute('aria-label',any?'Pause music':'Play music');
+}
+function load(i){
+  cur=(i+SONGS.length)%SONGS.length;pos=0;dragging=false;clearInterval(timer);timer=null;const s=SONGS[cur];
+  if(s.url){A.src=s.url}else{A.removeAttribute('src');A.load()}
+  $('#now').textContent=s.t;$('#artist').textContent=s.a;
+  $$('#tracks button').forEach((b,j)=>b.classList.toggle('cur',j===cur));tick();
+}
+function play(){
+  introAud.pause();                          /* AUTO-PAUSE: intro.mp3 stops whenever a playlist song plays */
+  playing=true;
+  if(hasUrl()){A.play().catch(()=>{playing=false;ui()})}
+  else{clearInterval(timer);timer=setInterval(()=>{if(dragging)return;pos++;if(pos>=SONGS[cur].d){load(cur+1);play();return}tick()},1000)}
+  ui();
+}
+function pause(){playing=false;A.pause();clearInterval(timer);timer=null;ui()}
+A.addEventListener('play',()=>{introAud.pause();playing=true;ui()});   /* safety net for any playlist play */
+A.addEventListener('timeupdate',()=>{if(!dragging){pos=A.currentTime;tick()}});
+A.addEventListener('loadedmetadata',tick);A.addEventListener('durationchange',tick);
+A.addEventListener('ended',()=>{load(cur+1);play()});
+A.addEventListener('error',()=>{if(hasUrl()){playing=false;ui();$('#artist').textContent='This audio file could not load'}});
+/* seek bar: preview while dragging, apply once on release (no fighting with timeupdate) */
+seek.addEventListener('input',()=>{dragging=true;pos=seek.value/1000*dur();tick()});
+function commitSeek(){
+  if(!dragging)return;
+  pos=seek.value/1000*dur();
+  if(hasUrl()){if(isFinite(A.duration))A.currentTime=pos}
+  dragging=false;tick();
+}
+['change','pointerup','pointercancel','touchend','mouseup','keyup','blur'].forEach(ev=>seek.addEventListener(ev,commitSeek));
+introAud.addEventListener('play',ui);introAud.addEventListener('pause',ui);
+$('#pp').onclick=()=>playing?pause():play();
+$('#mus').onclick=()=>{if(playing)pause();else if(introAud.paused)introAud.play().catch(()=>{});else introAud.pause()};
+$('#next').onclick=()=>{const p=playing;load(cur+1);if(p)play()};
+$('#prev').onclick=()=>{const p=playing;load(cur-1);if(p)play()};
+$('#tracks').onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.i);play()}};
+load(0);
+
+/* ================= INTRO SCENE ================= */
+(function(){
+  var PART_AT=.2, TEXT_AT=6.4, CHAR_MS=95, LINE_PAUSE=.35;
+  var LINES=['Happy birthday','my little fofo 🎂'];
+  var l1=$('#l1'), l2=$('#l2'), caret=document.createElement('i'), sched=[], shown=0;
+  caret.className='caret';
+  LINES.forEach(function(s,li){Array.from(s).forEach(function(c){sched.push({l:li,c:c===' '?'\u00a0':c});});});
+  sched.forEach(function(o,k){o.t=TEXT_AT+k*CHAR_MS/1000+(o.l?LINE_PAUSE:0);});
+  var BTN_AT=sched[sched.length-1].t+.8;
+  function typeTo(t){
+    while(shown<sched.length&&t>=sched[shown].t){var o=sched[shown++],line=o.l?l2:l1,s=document.createElement('span');
+      s.className='ch';s.textContent=o.c;line.appendChild(caret);line.insertBefore(s,caret);}
+    if(shown===sched.length&&t>sched[shown-1].t+1.2)caret.classList.add('gone');
+  }
+  var stage=$('#intro'), go=$('#go'), flower=$('#flower');
+  var cv=$('#fx'), cx=cv.getContext('2d'), W=0,H=0,dpr=1;
+  var parts=[], twinkles=[], lastH=PART_AT, lastL=PART_AT, running=true, ready=false, entered=false;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+  addEventListener('resize',size);size();
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function heart(x,y,s){cx.beginPath();cx.moveTo(x,y+s*.35);cx.bezierCurveTo(x-s,y-s*.3,x-s*.5,y-s,x,y-s*.45);cx.bezierCurveTo(x+s*.5,y-s,x+s,y-s*.3,x,y+s*.35+s*.65);cx.bezierCurveTo(x-s*.1,y+s*.9,x,y+s*.35,x,y+s*.35);cx.fill();}
+  function lily(s){ /* six pointed petals + tiny stamens */
+    for(var i=0;i<6;i++){cx.save();cx.rotate(i*Math.PI/3);cx.beginPath();cx.moveTo(0,0);cx.bezierCurveTo(s*.38,-s*.25,s*.3,-s*.8,0,-s);cx.bezierCurveTo(-s*.3,-s*.8,-s*.38,-s*.25,0,0);cx.fill();cx.restore();}
+    cx.fillStyle='rgba(255,200,120,.9)';cx.beginPath();cx.arc(0,0,s*.09,0,7);cx.fill();
+  }
+  function spawn(kind){
+    var hp=kind==='h';
+    parts.push({k:kind,x:rnd(0,W),y:-30,vy:rnd(hp?28:22,hp?60:44),sw:rnd(.6,1.6),ph:rnd(0,6.3),amp:rnd(12,34),
+      s:hp?rnd(5,11):rnd(12,22),r:rnd(0,6.3),vr:rnd(-.6,.6),a:rnd(.45,.85),c:hp?['#ff8fb8','#ffb3cf','#ff6fa5'][Math.floor(rnd(0,3))]:'#ffe4ef'});
+  }
+  for(var i=0;i<46;i++)twinkles.push({x:rnd(0,W),y:rnd(0,H*.92),r:rnd(.6,1.8),sp:rnd(.8,2.4),ph:rnd(0,6.3)});
+
+  var t0=performance.now(), prev=t0;
+  function frame(now){
+    if(!running)return;
+    var t=(now-t0)/1000, dt=Math.min((now-prev)/1000,.05);prev=now;
+    typeTo(t);
+    if(t>=TEXT_AT&&!ready){ready=true;flower.classList.add('ready');flower.setAttribute('tabindex','0');flower.setAttribute('role','button');flower.setAttribute('aria-label','Tap the flower to continue');}
+    if(t>=BTN_AT)go.classList.add('show');
+    cx.clearRect(0,0,W,H);
+    var since=t-PART_AT;
+    if(since>0){
+      var fade=Math.min(since/.8,1);
+      for(var i=0;i<twinkles.length;i++){var w=twinkles[i];var a=(.5+.5*Math.sin(t*w.sp+w.ph));a=a*a*.85*fade;
+        cx.fillStyle='rgba(255,225,238,'+a.toFixed(3)+')';cx.beginPath();cx.arc(w.x,w.y,w.r,0,7);cx.fill();
+        if(w.r>1.4){cx.fillRect(w.x-w.r*3,w.y-.4,w.r*6,.8);cx.fillRect(w.x-.4,w.y-w.r*3,.8,w.r*6);}}
+      var hi=reduce?1.4:Math.max(.32,.9-since*.12), li=reduce?3:1.3;
+      if(t-lastH>hi){spawn('h');lastH=t;}
+      if(t-lastL>li){spawn('l');lastL=t;}
+    }
+    for(var j=parts.length-1;j>=0;j--){var p=parts[j];
+      p.y+=p.vy*dt;p.ph+=p.sw*dt;p.r+=p.vr*dt;var x=p.x+Math.sin(p.ph)*p.amp;
+      if(p.y>H+40){parts.splice(j,1);continue;}
+      var edge=Math.min(1,p.y/80);
+      cx.save();cx.globalAlpha=p.a*edge;cx.translate(x,p.y);
+      if(p.k==='h'){cx.rotate(Math.sin(p.ph)*.35);cx.fillStyle=p.c;heart(0,0,p.s);}
+      else{cx.rotate(p.r);cx.fillStyle=p.c;cx.shadowColor='rgba(255,170,205,.6)';cx.shadowBlur=8;lily(p.s);}
+      cx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(function(n){prev=n;frame(n);});
+
+  /* tapping the bloomed flower (or the button) -> password screen + intro.mp3 */
+  function enter(){
+    if(!ready||entered)return;entered=true;
+    leaveIntro();
+    setTimeout(function(){running=false;stage.style.display='none';},1200);
+  }
+  flower.addEventListener('click',enter);
+  flower.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
+  go.addEventListener('click',enter);
+})();
+</script>
+</body>
+</html>
